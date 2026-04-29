@@ -11,7 +11,6 @@ class DailyWordsNotifier extends StateNotifier<List<Word>> {
   }
 
   void _loadDailyWords() {
-    // Mocking daily words. In production, this would fetch from a local DB or API.
     state = [
       Word(
         id: '1',
@@ -41,6 +40,26 @@ class DailyWordsNotifier extends StateNotifier<List<Word>> {
         exampleSentence: 'The moon was a luminous disk in the night sky.',
         synonyms: ['Radiant', 'Glow', 'Brilliant'],
         pronunciation: '/ˈlo͞omənəs/',
+        date: DateTime.now(),
+      ),
+      Word(
+        id: '4',
+        word: 'Eloquence',
+        simpleMeaning: 'Fluent or persuasive speaking or writing.',
+        advancedMeaning: 'The quality of delivering a clear, strong message.',
+        exampleSentence: 'Her eloquence moved the entire audience to tears.',
+        synonyms: ['Fluency', 'Articulacy', 'Diction'],
+        pronunciation: '/ˈeləkwəns/',
+        date: DateTime.now(),
+      ),
+      Word(
+        id: '5',
+        word: 'Nefarious',
+        simpleMeaning: 'Wicked or criminal.',
+        advancedMeaning: 'Action or activity that is wicked, villainous, or criminal.',
+        exampleSentence: 'The hackers had a nefarious scheme to steal data.',
+        synonyms: ['Evil', 'Sinful', 'Vile'],
+        pronunciation: '/nəˈferēəs/',
         date: DateTime.now(),
       ),
     ];

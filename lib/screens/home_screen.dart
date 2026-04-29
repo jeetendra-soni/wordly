@@ -16,15 +16,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _updateWidget();
+    // Use a post-frame callback to ensure the provider is ready
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _updateWidget();
+    });
   }
 
   Future<void> _updateWidget() async {
     final words = ref.read(dailyWordsProvider);
     if (words.isNotEmpty) {
-      final word = words.first;
-      await HomeWidget.saveWidgetData('title', word.word);
-      await HomeWidget.saveWidgetData('meaning', word.simpleMeaning);
+      for (var i = 0; i < words.length && i < 5; i++) {
+        final word = words[i];
+        await HomeWidget.saveWidgetData('word_${i + 1}', "${word.word} ${word.pronunciation}");
+        await HomeWidget.saveWidgetData('meaning_${i + 1}', word.simpleMeaning);
+      }
       await HomeWidget.updateWidget(
         androidName: 'WordWidgetProvider',
       );
